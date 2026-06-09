@@ -1,7 +1,11 @@
 use anyhow::Context;
 use std::path::{Path, PathBuf};
 
-pub fn resolve_output(source: &Path, output_pattern: Option<&str>, index: usize) -> anyhow::Result<PathBuf> {
+pub fn resolve_output(
+    source: &Path,
+    output_pattern: Option<&str>,
+    index: usize,
+) -> anyhow::Result<PathBuf> {
     let source_dir = source
         .parent()
         .map(|p| p.to_string_lossy().to_string())

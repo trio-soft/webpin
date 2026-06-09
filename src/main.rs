@@ -10,9 +10,8 @@ use crate::report::{FileResult, RunReport};
 use anyhow::Context;
 use clap::Parser;
 use indicatif::{ProgressBar, ProgressStyle};
-use libwebp_sys::WebPPreset;
-use rayon::prelude::*;
 use rayon::ThreadPoolBuilder;
+use rayon::prelude::*;
 use std::fs;
 use std::sync::{Arc, Mutex};
 
@@ -138,7 +137,7 @@ fn process_one(cli: &Cli, source: &std::path::Path, index: usize) -> FileResult 
         near_lossless: cli.near_lossless,
         alpha_quality: cli.alpha_quality,
         method: cli.method,
-        preset: map_preset(cli.preset),
+        preset: cli.preset,
         exact: cli.exact,
         mkdir: cli.mkdir,
     };
@@ -156,17 +155,6 @@ fn process_one(cli: &Cli, source: &std::path::Path, index: usize) -> FileResult 
             status: "failed".to_string(),
             error: Some(err.to_string()),
         },
-    }
-}
-
-fn map_preset(preset: cli::PresetArg) -> WebPPreset {
-    match preset {
-        cli::PresetArg::Default => WebPPreset::WEBP_PRESET_DEFAULT,
-        cli::PresetArg::Photo => WebPPreset::WEBP_PRESET_PHOTO,
-        cli::PresetArg::Picture => WebPPreset::WEBP_PRESET_PICTURE,
-        cli::PresetArg::Drawing => WebPPreset::WEBP_PRESET_DRAWING,
-        cli::PresetArg::Icon => WebPPreset::WEBP_PRESET_ICON,
-        cli::PresetArg::Text => WebPPreset::WEBP_PRESET_TEXT,
     }
 }
 
